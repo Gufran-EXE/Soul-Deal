@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import LandingPage from './components/LandingPage'
 import DealFlow from './components/DealFlow'
 import HellGateTransition from './components/HellGateTransition'
@@ -33,16 +33,29 @@ interface DealData {
 function App() {
   const [view, setView] = useState<View>('landing')
   const [dealData, setDealData] = useState<DealData | null>(null)
+  const audioRef = useRef<HTMLAudioElement>(null)
 
-  // Navigate from landing page to deal form
+  // Navigate from landing page to deal form and start music
   const handleEnterDeal = () => {
     setView('deal')
+    // Start music when entering deal form
+    if (audioRef.current) {
+      audioRef.current.volume = 0.5
+      audioRef.current.play().catch((err) => {
+        console.log('Audio play failed:', err.message)
+      })
+    }
   }
 
   // Handle form completion and navigate to hell gate transition
   const handleDealComplete = (data: DealData) => {
     console.log('🔥 Deal completed with data:', data)
     setDealData(data)
+    // Stop music when submitting form
+    if (audioRef.current) {
+      audioRef.current.pause()
+      audioRef.current.currentTime = 0
+    }
     setView('gate') // Show gate animation first
   }
 
@@ -65,6 +78,14 @@ function App() {
 
   return (
     <div className="dark min-h-screen w-full bg-gradient-to-b from-black via-red-950/20 to-black vignette">
+      {/* Background music - controlled by App */}
+      <audio 
+        ref={audioRef}
+        src="/the_conjuring.mp3"
+        loop 
+        preload="auto"
+      />
+
       {view === 'landing' && <LandingPage onEnter={handleEnterDeal} />}
       
       {view === 'deal' && <DealFlow onComplete={handleDealComplete} />}

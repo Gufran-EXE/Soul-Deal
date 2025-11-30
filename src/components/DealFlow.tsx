@@ -145,24 +145,61 @@ function DealFlow({ onComplete }: DealFlowProps) {
 
   return (
     <>
-      <div className="min-h-screen w-full flex items-center justify-center p-4">
+      <div className="min-h-screen w-full flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Floating lava particles/bubbles */}
+      {[...Array(25)].map((_, i) => {
+        const size = Math.random() * 8 + 4; // 4-12px
+        return (
+          <motion.div
+            key={i}
+            className="absolute rounded-full"
+            style={{
+              width: `${size}px`,
+              height: `${size}px`,
+              background: i % 3 === 0 
+                ? 'radial-gradient(circle, #ff6b35 0%, #dc2626 50%, #7f1d1d 100%)'
+                : i % 3 === 1
+                ? 'radial-gradient(circle, #f59e0b 0%, #dc2626 50%, #991b1b 100%)'
+                : 'radial-gradient(circle, #dc2626 0%, #991b1b 50%, #450a0a 100%)',
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              boxShadow: '0 0 15px rgba(220, 38, 38, 0.5), 0 0 30px rgba(220, 38, 38, 0.2)',
+              filter: 'blur(0.5px)',
+              opacity: 0.7
+            }}
+            animate={{
+              y: [0, -50 - Math.random() * 100, -150 - Math.random() * 100],
+              x: [0, (Math.random() - 0.5) * 100, (Math.random() - 0.5) * 150],
+              scale: [1, 1.2, 0.8, 1],
+              opacity: [0.3, 0.7, 0.5, 0.3]
+            }}
+            transition={{
+              duration: 4 + Math.random() * 4,
+              repeat: Infinity,
+              delay: Math.random() * 3,
+              ease: "easeInOut"
+            }}
+          />
+        )
+      })}
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         className="relative max-w-2xl w-full rounded-lg border-2 overflow-hidden"
         style={{
           backgroundColor: 'rgba(10, 10, 10, 0.85)',
-          borderColor: '#6B46C1',
-          boxShadow: '0 0 20px rgba(107, 70, 193, 0.4), 0 0 40px rgba(107, 70, 193, 0.2)'
+          borderColor: '#dc2626',
+          boxShadow: '0 0 20px rgba(220, 38, 38, 0.6), 0 0 40px rgba(220, 38, 38, 0.3), 0 0 60px rgba(249, 115, 115, 0.2)'
         }}
       >
-        {/* Angel of Death background image */}
+        {/* Lilith GIF background */}
         <div 
           className="absolute inset-0"
           style={{
-            backgroundImage: 'url(/15408-dark-angel-of-death-with-light-in-hands-getty.jpg)',
+            backgroundImage: 'url(/lilith.gif)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
             opacity: 1
           }}
         />
@@ -177,9 +214,9 @@ function DealFlow({ onComplete }: DealFlowProps) {
             animate={{
               opacity: [0.7, 1, 0.7],
               textShadow: [
-                '0 0 10px rgba(107, 70, 193, 0.8)',
-                '0 0 20px rgba(107, 70, 193, 1)',
-                '0 0 10px rgba(107, 70, 193, 0.8)'
+                '0 0 10px rgba(220, 38, 38, 0.8)',
+                '0 0 20px rgba(220, 38, 38, 1)',
+                '0 0 10px rgba(220, 38, 38, 0.8)'
               ]
             }}
             transition={{
@@ -187,7 +224,7 @@ function DealFlow({ onComplete }: DealFlowProps) {
               repeat: Infinity
             }}
             className="text-center text-sm tracking-widest mb-8 font-mono"
-            style={{ color: '#A78BFA' }}
+            style={{ color: '#f97373' }}
           >
             STEP {currentStep + 1} OF {steps.length}
           </motion.div>
@@ -218,9 +255,9 @@ function DealFlow({ onComplete }: DealFlowProps) {
                   transition={{ type: "spring", stiffness: 200, damping: 15 }}
                   className="relative mb-6 p-4 rounded-2xl"
                   style={{
-                    backgroundColor: 'rgba(107, 70, 193, 0.2)',
-                    border: '2px solid rgba(107, 70, 193, 0.5)',
-                    boxShadow: '0 0 20px rgba(107, 70, 193, 0.3)'
+                    backgroundColor: 'rgba(220, 38, 38, 0.2)',
+                    border: '2px solid rgba(220, 38, 38, 0.6)',
+                    boxShadow: '0 0 20px rgba(220, 38, 38, 0.4), 0 0 40px rgba(249, 115, 115, 0.2)'
                   }}
                 >
                   {/* Speech bubble tail */}
@@ -231,15 +268,15 @@ function DealFlow({ onComplete }: DealFlowProps) {
                       height: 0,
                       borderLeft: '10px solid transparent',
                       borderRight: '10px solid transparent',
-                      borderBottom: '15px solid rgba(107, 70, 193, 0.5)'
+                      borderBottom: '15px solid rgba(220, 38, 38, 0.6)'
                     }}
                   />
                   <p
                     className="text-lg text-center italic"
                     style={{ 
                       fontFamily: 'var(--font-family-horror)',
-                      color: '#A78BFA',
-                      textShadow: '0 0 15px rgba(167, 139, 250, 0.5)'
+                      color: '#f97373',
+                      textShadow: '0 0 15px rgba(249, 115, 115, 0.6)'
                     }}
                   >
                     "{currentStepData.prompt}"
@@ -247,10 +284,10 @@ function DealFlow({ onComplete }: DealFlowProps) {
                 </motion.div>
 
                 {/* Label */}
-                <label className="block text-gray-300 mb-2 text-sm tracking-wide">
+                <label className="block text-white mb-2 text-sm tracking-wide">
                   {currentStepData.label}
                   {!currentStepData.required && (
-                    <span className="text-gray-500 ml-2">(optional)</span>
+                    <span className="text-gray-400 ml-2">(optional)</span>
                   )}
                 </label>
 
@@ -261,10 +298,10 @@ function DealFlow({ onComplete }: DealFlowProps) {
                     onChange={(e) => handleChange(e.target.value)}
                     placeholder={currentStepData.placeholder}
                     rows={4}
-                    className="w-full px-4 py-3 rounded-lg bg-black/70 border-2 text-gray-200 placeholder-gray-600 focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 rounded-lg bg-black/70 border-2 text-white placeholder-gray-500 focus:outline-none transition-colors"
                     style={{
-                      borderColor: 'rgba(107, 70, 193, 0.5)',
-                      boxShadow: '0 0 20px rgba(107, 70, 193, 0.2)'
+                      borderColor: 'rgba(220, 38, 38, 0.6)',
+                      boxShadow: '0 0 20px rgba(220, 38, 38, 0.3)'
                     }}
                     autoFocus
                   />
@@ -275,10 +312,10 @@ function DealFlow({ onComplete }: DealFlowProps) {
                     onChange={(e) => handleChange(e.target.value)}
                     onKeyPress={handleKeyPress}
                     placeholder={currentStepData.placeholder}
-                    className="w-full px-4 py-3 rounded-lg bg-black/70 border-2 text-gray-200 placeholder-gray-600 focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 rounded-lg bg-black/70 border-2 text-white placeholder-gray-500 focus:outline-none transition-colors"
                     style={{
-                      borderColor: 'rgba(107, 70, 193, 0.5)',
-                      boxShadow: '0 0 20px rgba(107, 70, 193, 0.2)'
+                      borderColor: 'rgba(220, 38, 38, 0.6)',
+                      boxShadow: '0 0 20px rgba(220, 38, 38, 0.3)'
                     }}
                     autoFocus
                   />
@@ -296,9 +333,9 @@ function DealFlow({ onComplete }: DealFlowProps) {
               whileTap={{ scale: currentStep === 0 ? 1 : 0.95 }}
               className="flex-1 py-3 rounded-lg font-bold tracking-wider transition-all disabled:opacity-30 disabled:cursor-not-allowed"
               style={{
-                backgroundColor: 'rgba(107, 70, 193, 0.2)',
-                color: '#A78BFA',
-                border: '2px solid #6B46C1',
+                backgroundColor: 'rgba(220, 38, 38, 0.2)',
+                color: '#f97373',
+                border: '2px solid #dc2626',
                 fontFamily: 'var(--font-family-horror)'
               }}
             >
@@ -310,15 +347,15 @@ function DealFlow({ onComplete }: DealFlowProps) {
               disabled={!canProceed}
               whileHover={{ 
                 scale: canProceed ? 1.05 : 1,
-                boxShadow: canProceed ? '0 0 40px rgba(107, 70, 193, 0.8)' : undefined
+                boxShadow: canProceed ? '0 0 40px rgba(220, 38, 38, 0.8)' : undefined
               }}
               whileTap={{ scale: canProceed ? 0.95 : 1 }}
               className="flex-1 py-3 rounded-lg font-bold tracking-wider transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               style={{
-                backgroundColor: canProceed ? '#6B46C1' : 'rgba(107, 70, 193, 0.3)',
-                color: canProceed ? '#fff' : '#888',
+                backgroundColor: canProceed ? '#dc2626' : 'rgba(220, 38, 38, 0.3)',
+                color: canProceed ? '#fff' : '#aaa',
                 fontFamily: 'var(--font-family-horror)',
-                boxShadow: canProceed ? '0 0 30px rgba(107, 70, 193, 0.6)' : 'none'
+                boxShadow: canProceed ? '0 0 30px rgba(220, 38, 38, 0.6)' : 'none'
               }}
             >
               {currentStep === steps.length - 1 ? 'SUBMIT' : 'NEXT'}
@@ -345,8 +382,8 @@ function DealFlow({ onComplete }: DealFlowProps) {
               className="relative max-w-md w-full p-8 rounded-lg border-2"
               style={{
                 backgroundColor: 'rgba(10, 10, 10, 0.95)',
-                borderColor: '#6B46C1',
-                boxShadow: '0 0 40px rgba(107, 70, 193, 0.6)'
+                borderColor: '#dc2626',
+                boxShadow: '0 0 40px rgba(220, 38, 38, 0.6)'
               }}
             >
               {/* Warning icon */}
@@ -373,8 +410,8 @@ function DealFlow({ onComplete }: DealFlowProps) {
                 className="text-xl text-center mb-8 italic leading-relaxed"
                 style={{ 
                   fontFamily: 'var(--font-family-horror)',
-                  color: '#A78BFA',
-                  textShadow: '0 0 20px rgba(167, 139, 250, 0.5)'
+                  color: '#f97373',
+                  textShadow: '0 0 20px rgba(249, 115, 115, 0.6)'
                 }}
               >
                 "Once a soul is registered, even I cannot easily undo it… Proceed?"
@@ -388,9 +425,9 @@ function DealFlow({ onComplete }: DealFlowProps) {
                   whileTap={{ scale: 0.95 }}
                   className="flex-1 py-3 rounded-lg font-bold tracking-wider transition-all"
                   style={{
-                    backgroundColor: 'rgba(107, 70, 193, 0.2)',
-                    color: '#A78BFA',
-                    border: '2px solid #6B46C1',
+                    backgroundColor: 'rgba(220, 38, 38, 0.2)',
+                    color: '#f97373',
+                    border: '2px solid #dc2626',
                     fontFamily: 'var(--font-family-horror)'
                   }}
                 >
@@ -401,15 +438,15 @@ function DealFlow({ onComplete }: DealFlowProps) {
                   onClick={handleConfirmSubmit}
                   whileHover={{ 
                     scale: 1.05,
-                    boxShadow: '0 0 40px rgba(107, 70, 193, 0.8)'
+                    boxShadow: '0 0 40px rgba(220, 38, 38, 0.8)'
                   }}
                   whileTap={{ scale: 0.95 }}
                   className="flex-1 py-3 rounded-lg font-bold tracking-wider transition-all"
                   style={{
-                    backgroundColor: '#6B46C1',
+                    backgroundColor: '#dc2626',
                     color: '#fff',
                     fontFamily: 'var(--font-family-horror)',
-                    boxShadow: '0 0 30px rgba(107, 70, 193, 0.6)'
+                    boxShadow: '0 0 30px rgba(220, 38, 38, 0.6)'
                   }}
                 >
                   PROCEED

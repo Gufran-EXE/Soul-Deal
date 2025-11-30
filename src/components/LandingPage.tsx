@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import { useEffect, useRef } from 'react'
 import GlitchText from './GlitchText'
 
 /**
@@ -9,12 +8,11 @@ import GlitchText from './GlitchText'
  * Sets the horror atmosphere with:
  * - Graveyard background with dark overlays
  * - Glitchy title text with blood-red glow
- * - Looping horror music (The Conjuring theme)
  * - Floating particles and ambient animations
- * - Music toggle button (dev logo)
+ * - Decorative dev logo (non-functional)
  * - Pulsing halo and floating sigil for depth
  * 
- * Music auto-plays on user interaction (browser requirement).
+ * Music starts when user clicks "ENTER THE DEATH DEAL" button.
  */
 
 interface LandingPageProps {
@@ -22,69 +20,12 @@ interface LandingPageProps {
 }
 
 function LandingPage({ onEnter }: LandingPageProps) {
-  const audioRef = useRef<HTMLAudioElement>(null)
-
-  const handleEnterClick = () => {
-    // Stop music when leaving landing page
-    if (audioRef.current) {
-      audioRef.current.pause()
-      audioRef.current.currentTime = 0
-    }
-    onEnter()
-  }
-
-  const handleGhostClick = () => {
-    if (audioRef.current) {
-      if (audioRef.current.paused) {
-        audioRef.current.volume = 0.5
-        audioRef.current.play().catch((err) => {
-          console.log('Audio play failed:', err.message)
-        })
-      } else {
-        audioRef.current.pause()
-      }
-    }
-  }
-
-  // Start music on any user interaction with the page
-  useEffect(() => {
-    const startMusic = () => {
-      if (audioRef.current && audioRef.current.paused) {
-        audioRef.current.volume = 0.5
-        audioRef.current.play().catch((err) => {
-          console.log('Audio play failed:', err.message)
-        })
-      }
-    }
-
-    // Try to play on mount
-    startMusic()
-
-    // Add click listener to start music on first interaction
-    document.addEventListener('click', startMusic, { once: true })
-    
-    return () => {
-      document.removeEventListener('click', startMusic)
-    }
-  }, [])
 
   return (
     <div className="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
-      {/* Background music */}
-      <audio 
-        ref={audioRef}
-        src="/the_conjuring.mp3"
-        loop 
-        preload="auto"
-        onLoadedData={() => console.log('✅ Audio loaded successfully')}
-        onError={(e) => console.error('❌ Audio loading error:', e)}
-      />
-
-      {/* Music toggle button with logo */}
-      <motion.button
-        onClick={handleGhostClick}
+      {/* Decorative logo (non-functional) */}
+      <motion.div
         whileHover={{ scale: 1.2, rotate: [0, -10, 10, 0] }}
-        whileTap={{ scale: 0.9 }}
         animate={{
           y: [0, -10, 0],
         }}
@@ -95,19 +36,18 @@ function LandingPage({ onEnter }: LandingPageProps) {
             ease: "easeInOut"
           }
         }}
-        className="absolute top-6 right-6 z-50 bg-transparent border-none"
+        className="absolute top-6 right-6 z-50 bg-transparent pointer-events-none"
         style={{
           filter: 'drop-shadow(0 0 10px rgba(255, 255, 255, 0.5))',
         }}
-        title="Toggle Music"
       >
         <img 
           src="/dev.png" 
-          alt="Music Toggle" 
+          alt="Decorative Logo" 
           className="w-12 h-12 object-contain"
           style={{ mixBlendMode: 'normal' }}
         />
-      </motion.button>
+      </motion.div>
 
       {/* Background image with overlay */}
       <div 
@@ -220,7 +160,7 @@ function LandingPage({ onEnter }: LandingPageProps) {
 
         {/* CTA Button */}
         <motion.button
-          onClick={handleEnterClick}
+          onClick={onEnter}
           whileHover={{ 
             scale: 1.05,
             boxShadow: '0 0 60px rgba(249, 115, 115, 0.6)'
